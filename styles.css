@@ -17,26 +17,7 @@
   --spring:cubic-bezier(.22,1.18,.36,1);
   --wrap:1140px;
   --r:18px;
-  --cart-bg:var(--ink);     /* "add to cart" button — dark on light cards */
-  --cart-fg:var(--cream);
 }
-
-/* dark theme — flips the light sections (shop, about, page bg); the
-   hero/trust/video/footer are dark in both themes */
-:root[data-theme="dark"]{
-  --cream:#14100A;          /* page background */
-  --paper:#221B12;          /* cards, raised surfaces */
-  --text:#F2EBDD;
-  --text-soft:#B0A693;
-  --gold-deep:#D0A85C;      /* lighter for contrast on dark */
-  --line:rgba(247,242,233,.13);
-  --shadow:0 18px 50px -22px rgba(0,0,0,.6);
-  --shadow-sm:0 8px 24px -14px rgba(0,0,0,.65);
-  --cart-bg:#EFE6D4;        /* light button on dark cards */
-  --cart-fg:#1A150E;
-}
-:root{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -73,14 +54,6 @@ img{display:block;max-width:100%}
   font:inherit;font-size:12px;letter-spacing:.05em;cursor:pointer;border:0;background:transparent;
   color:rgba(247,242,233,.7);padding:4px 11px;border-radius:999px;transition:.25s}
 .lang button.on{background:var(--gold);color:var(--ink)}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;
-  border:1px solid var(--line-on-dark);border-radius:999px;background:transparent;cursor:pointer;
-  color:rgba(247,242,233,.78);transition:color .25s,border-color .25s,transform .35s var(--spring)}
-.theme-toggle:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-1px)}
-.theme-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
-.theme-toggle .ic-sun{display:none}
-:root[data-theme="dark"] .theme-toggle .ic-moon{display:none}
-:root[data-theme="dark"] .theme-toggle .ic-sun{display:inline}
 .menu-btn{display:none;background:none;border:0;color:var(--cream);font-size:26px;cursor:pointer}
 
 /* ---------- hero ---------- */
@@ -109,10 +82,6 @@ img{display:block;max-width:100%}
   pointer-events:none;z-index:0}
 .hero-photo img{position:relative;z-index:1;width:100%;height:auto;display:block;
   filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
-.hero-badge{
-  position:absolute;left:0;bottom:10%;z-index:2;background:var(--gold);color:var(--ink);
-  font-size:12px;letter-spacing:.08em;font-weight:600;padding:10px 16px;border-radius:12px;
-  box-shadow:var(--shadow-sm);transform:rotate(-3deg)}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;
@@ -171,7 +140,7 @@ img{display:block;max-width:100%}
   transition:transform .35s var(--spring),background .25s,box-shadow .3s;white-space:nowrap}
 .buy button:hover{transform:translateY(-2px)}
 .buy button:active{transform:translateY(0) scale(.97)}
-.buy-cart button{background:var(--cart-bg);color:var(--cart-fg);box-shadow:0 10px 24px -14px rgba(20,15,8,.5)}
+.buy-cart button{background:var(--ink);color:var(--cream);box-shadow:0 10px 24px -14px rgba(20,15,8,.9)}
 .buy-cart button:hover{background:var(--gold);color:var(--ink)}
 .buy-now button{background:var(--gold);color:var(--ink)}
 .buy-now button:hover{background:#d4ab5f}
@@ -190,7 +159,7 @@ img{display:block;max-width:100%}
 
 /* ---------- collection note ---------- */
 .collect{margin-top:30px;border:1px dashed var(--gold);border-radius:var(--r);
-  background:var(--paper);
+  background:linear-gradient(180deg,#fff,#fbf6ec);
   display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px}
 .collect h3{font-size:22px}
 .collect p{margin:6px 0 0;color:var(--text-soft);font-size:15px}

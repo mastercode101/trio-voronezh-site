@@ -29,26 +29,6 @@
   try { saved = localStorage.getItem("tv_lang") || "en"; } catch (e) {}
   applyLang(saved);
 
-  // ---- dark / light theme ----
-  var themeBtn = document.getElementById("themeBtn");
-  function applyTheme(mode) {
-    if (mode === "dark") document.documentElement.setAttribute("data-theme", "dark");
-    else document.documentElement.removeAttribute("data-theme");
-    try { localStorage.setItem("tv_theme", mode); } catch (e) {}
-  }
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem("tv_theme"); } catch (e) {}
-  if (!savedTheme) {
-    savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-  }
-  applyTheme(savedTheme);
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      applyTheme(isDark ? "light" : "dark");
-    });
-  }
-
   // ---- mobile menu ----
   var menuBtn = document.getElementById("menuBtn");
   var nav = document.getElementById("nav");
