@@ -1,0 +1,182 @@
+====================================================================
+  TRIO VORONEZH - HOW TO PUT THE NEW SITE ONLINE
+  (replace the current triovoronezh.com)
+====================================================================
+
+This file has two languages:
+  - ENGLISH  - starts right below
+  - RUSSIAN / RUSSKIY - lower down (scroll to the "=== RUSSKIY ===" line)
+
+
+====================================================================
+=== ENGLISH ===
+====================================================================
+
+WHAT THIS IS
+  A simple website made of plain files: index.html, styles.css,
+  app.js, and the "img" folder. There is no database and nothing to
+  install. Any normal web hosting can show it as it is.
+
+BEFORE YOU START
+  - You need access to the SAME hosting where triovoronezh.com lives
+    today: either the hosting control panel (cPanel / Plesk) login,
+    or an FTP / SFTP username and password. Ask whoever manages the
+    domain.
+  - The domain name and the email stay the same. You are only
+    replacing the website files.
+  - PayPal keeps working with no setup. The "Buy" buttons already use
+    Trio Voronezh's existing PayPal buttons, so the money goes to the
+    same account as before.
+
+
+STEP 1 - BACK UP THE OLD SITE FIRST (important)
+  Before deleting anything, download a copy of the current files
+  (in the File Manager: select the website folder, choose Compress,
+  then download the zip; or download the whole folder over FTP).
+  Keep it in a safe place so you can undo if needed.
+
+
+STEP 2 - UPLOAD THE NEW FILES
+  The public website folder is usually called "public_html" (cPanel),
+  sometimes "www" or "htdocs".
+
+  OPTION A - Hosting control panel (cPanel / Plesk File Manager)
+    1. Log in to the hosting control panel.
+    2. Open File Manager and go into the "public_html" folder.
+    3. (Recommended) delete or move the old iWeb files - the many
+       .html pages and their "_files" folders.
+    4. Upload the file  trio-voronezh-site.zip  and click "Extract".
+    5. Move the files so that index.html, styles.css, app.js and the
+       "img" folder are DIRECTLY inside "public_html" - not inside an
+       extra "trio-voronezh-site" subfolder.
+
+  OPTION B - FTP / SFTP (for example, the free program FileZilla)
+    1. Connect using the host / username / password (or SFTP key).
+    2. Open the website root folder ("public_html").
+    3. Upload index.html, styles.css, app.js and the whole "img"
+       folder into it.
+
+
+STEP 3 - MAKE IT THE HOME PAGE
+  Web servers open index.html as the home page automatically. If the
+  old home page was "Trio_Voronezh.html" and the site still opens the
+  old one, either delete the old home file, OR (on Apache hosting)
+  create a small file named  .htaccess  in the website root with this
+  single line inside:
+
+        DirectoryIndex index.html
+
+
+STEP 4 - TEST IT
+  Open   https://www.triovoronezh.com   and check that:
+    - the new home page loads;
+    - clicking "Add to cart" on a CD opens PayPal with the correct
+      album and price;
+    - the video section plays;
+    - the EN / RU language switch works;
+    - it looks good on a phone.
+
+
+HOW TO EDIT THE TEXT OR PRICES LATER
+  Open index.html in any text editor, change the words or prices,
+  save the file, and upload it again. The album prices and the PayPal
+  button codes are inside the <form> blocks in index.html.
+
+
+IF YOU HAVE NO ACCESS TO THE HOSTING
+  The site is also online for preview here:
+        https://mastercode101.github.io/trio-voronezh-site/
+  The domain can be pointed there instead, but that is a DNS change -
+  ask a developer to do it.
+
+
+ROLLING BACK
+  If anything goes wrong, just upload the backup from Step 1 again.
+
+
+
+====================================================================
+=== RUSSKIY / RUSSIAN ===
+====================================================================
+
+ЧТО ЭТО
+  Простой сайт из обычных файлов: index.html, styles.css, app.js и
+  папка "img". Базы данных нет, устанавливать ничего не нужно.
+  Подойдёт любой обычный веб-хостинг.
+
+ЧТО ПОНАДОБИТСЯ
+  - Доступ к ТОМУ ЖЕ хостингу, где сейчас лежит triovoronezh.com:
+    либо вход в панель управления хостингом (cPanel / Plesk), либо
+    логин и пароль по FTP / SFTP. Спросите у того, кто управляет
+    доменом.
+  - Домен и почта остаются прежними. Меняются только файлы сайта.
+  - PayPal продолжит работать без настройки. Кнопки "купить" уже
+    привязаны к существующим PayPal-кнопкам Trio Voronezh - деньги
+    идут на тот же счёт, что и раньше.
+
+
+ШАГ 1 - СНАЧАЛА СДЕЛАЙТЕ КОПИЮ СТАРОГО САЙТА (важно)
+  Перед удалением скачайте копию текущих файлов (в File Manager:
+  выделить папку сайта, нажать Compress, скачать архив; или скачать
+  всю папку по FTP). Сохраните на всякий случай, чтобы можно было
+  вернуть как было.
+
+
+ШАГ 2 - ЗАГРУЗИТЕ НОВЫЕ ФАЙЛЫ
+  Публичная папка сайта обычно называется "public_html" (в cPanel),
+  иногда "www" или "htdocs".
+
+  ВАРИАНТ А - панель хостинга (File Manager в cPanel / Plesk)
+    1. Войдите в панель управления хостингом.
+    2. Откройте File Manager и зайдите в папку "public_html".
+    3. (Рекомендуется) удалите или перенесите старые файлы iWeb -
+       множество страниц .html и папок "_files".
+    4. Загрузите файл  trio-voronezh-site.zip  и нажмите "Extract"
+       (распаковать).
+    5. Переместите файлы так, чтобы index.html, styles.css, app.js и
+       папка "img" лежали ПРЯМО в "public_html", а не внутри лишней
+       подпапки "trio-voronezh-site".
+
+  ВАРИАНТ Б - FTP / SFTP (например, бесплатная программа FileZilla)
+    1. Подключитесь по адресу / логину / паролю (или SFTP-ключу).
+    2. Откройте корневую папку сайта ("public_html").
+    3. Загрузите туда index.html, styles.css, app.js и целиком папку
+       "img".
+
+
+ШАГ 3 - СДЕЛАЙТЕ ЭТО ГЛАВНОЙ СТРАНИЦЕЙ
+  Сервер сам открывает index.html как главную страницу. Если старая
+  главная называлась "Trio_Voronezh.html" и открывается она, удалите
+  старый файл главной ИЛИ (на хостинге Apache) создайте в корне сайта
+  небольшой файл с именем  .htaccess  и одной строкой внутри:
+
+        DirectoryIndex index.html
+
+
+ШАГ 4 - ПРОВЕРЬТЕ
+  Откройте   https://www.triovoronezh.com   и убедитесь, что:
+    - открывается новая главная страница;
+    - по кнопке "в корзину" на диске открывается PayPal с правильным
+      альбомом и ценой;
+    - играет секция с видео;
+    - работает переключатель языка EN / RU;
+    - нормально выглядит на телефоне.
+
+
+КАК ПОТОМ ПРАВИТЬ ТЕКСТ ИЛИ ЦЕНЫ
+  Откройте index.html в любом текстовом редакторе, поменяйте слова
+  или цены, сохраните и загрузите файл заново. Цены альбомов и коды
+  PayPal-кнопок находятся в блоках <form> внутри index.html.
+
+
+ЕСЛИ НЕТ ДОСТУПА К ХОСТИНГУ
+  Сайт также доступен онлайн для просмотра здесь:
+        https://mastercode101.github.io/trio-voronezh-site/
+  На него можно направить домен, но это изменение DNS - попросите
+  разработчика.
+
+
+ОТКАТ
+  Если что-то пошло не так, просто загрузите обратно копию из Шага 1.
+
+====================================================================
